@@ -3,125 +3,64 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAGLA TOP UP</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
- padding-bottom:30px;
-}
-header{
- text-align:center;
- padding:30px 10px;
- background:#1c2941;
- border-bottom:2px solid #00d9ff;
-}
-header h1{color:#00e5ff;font-size:27px}
-header p{color:#bbb}
-.container{padding:15px;max-width:600px;margin:auto}
-.card{
- background:#202e48;
- padding:22px;
- border-radius:15px;
- margin:15px 0;
-}
-h2{font-size:22px}
-input,select{
- width:100%;
- padding:16px;
- margin:9px 0;
- border:0;
- border-radius:10px;
- font-size:16px;
-}
-button{
- width:100%;
- padding:17px;
- background:#00d9ff;
- border:0;
- border-radius:10px;
- font-size:18px;
- font-weight:bold;
- margin-top:15px;
-}
-.note{color:#ccc;font-size:14px}
-#result{
- display:none;
- background:#123b32;
- padding:18px;
- border-radius:12px;
- margin-top:15px;
-}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{text-align:center;background:#1c2941;padding:25px}
+header h1{color:#00e5ff}
+.container{max-width:550px;margin:auto;padding:15px}
+.card{background:#202e48;padding:18px;border-radius:14px;margin:15px 0}
+input,select{width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border:0;border-radius:8px}
+button{width:100%;padding:15px;background:#00d9ff;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+.price{color:#00e5ff}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🔥 PAGLA TOP UP 🔥</h1>
 <p>Free Fire Diamond Top Up</p>
 </header>
-
 <div class="container">
-
 <div class="card">
-<h2>🎮 Player Information</h2>
+<h3>🎮 Player Information</h3>
 <input id="uid" placeholder="Free Fire Player UID">
-<input id="player" placeholder="Player Name">
 </div>
-
 <div class="card">
-<h2>💎 Select Diamonds</h2>
-<select id="package">
-<option value="80 Diamonds - ৳80">80 Diamonds - ৳80</option>
+<h3>💎 Select Diamonds</h3>
+<select id="pack">
+<option value="80 Diamonds - 80">80 Diamonds - ৳80</option>
+<option value="170 Diamonds - 160">170 Diamonds - ৳160</option>
+<option value="340 Diamonds - 315">340 Diamonds - ৳315</option>
+<option value="700 Diamonds - 630">700 Diamonds - ৳630</option>
+<option value="1000 Diamonds - 900">1000 Diamonds - ৳900</option>
+<option value="2000 Diamonds - 1750">2000 Diamonds - ৳1750</option>
 </select>
 </div>
-
 <div class="card">
-<h2>💳 Payment Method</h2>
-<select id="method">
-<option>bKash</option>
-<option>Nagad</option>
-<option>Rocket</option>
-</select>
-<input id="sender" placeholder="Your Payment Number">
+<h3>💳 Payment Method</h3>
+<p>bKash Send Money</p>
+<p>পেমেন্ট নম্বর: ওয়েবসাইট মালিকের নম্বর</p>
+<input id="sender" placeholder="আপনার bKash নম্বর">
 <input id="trx" placeholder="Transaction ID">
-<p class="note">পেমেন্ট করার পর Transaction ID দিন।</p>
 </div>
-
 <button onclick="order()">SUBMIT ORDER</button>
-
-<div id="result"></div>
-
+<p id="result"></p>
 </div>
-
 <script>
 function order(){
- const uid=document.getElementById('uid').value.trim();
- const player=document.getElementById('player').value.trim();
- const sender=document.getElementById('sender').value.trim();
- const trx=document.getElementById('trx').value.trim();
- const method=document.getElementById('method').value;
- const pack=document.getElementById('package').value;
-
- if(!uid || !player || !sender || !trx){
- alert("সব তথ্য পূরণ করুন!");
- return;
- }
-
- const result=document.getElementById('result');
- result.style.display='block';
- result.innerHTML=
- "<h2>✅ Order Submitted (Demo)</h2>"+
- "<p>UID: "+uid+"</p>"+
- "<p>Player: "+player+"</p>"+
- "<p>Package: "+pack+"</p>"+
- "<p>Payment: "+method+"</p>"+
- "<p>Transaction ID: "+trx+"</p>"+
- "<p>এটি শুধু পরীক্ষামূলক অর্ডার। এখনো সার্ভারে সংরক্ষিত হয়নি।</p>";
+let uid=document.getElementById('uid').value.trim();
+let trx=document.getElementById('trx').value.trim();
+let sender=document.getElementById('sender').value.trim();
+if(!uid||!trx||!sender){
+alert('সব তথ্য পূরণ করুন');
+return;
+}
+document.getElementById('result').innerText=
+'অর্ডার তথ্য তৈরি হয়েছে। UID: '+uid+
+' | Package: '+document.getElementById('pack').value+
+' | TrxID: '+trx+
+' | এটি Demo, অর্ডার সার্ভারে জমা হয়নি।';
 }
 </script>
 </body>
